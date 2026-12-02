@@ -41,7 +41,6 @@ h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800}
 .poem{font-family:var(--serif);font-size:var(--fs);line-height:1.7;max-width:34rem;margin:2rem 0}
 .st{margin-bottom:2rem;position:relative}
 .st p{margin:0;white-space:pre-wrap;tab-size:4}
-.st button{font:.8rem var(--sans);background:none;border:0;color:var(--mute);cursor:pointer;padding:.3rem 0;text-decoration:underline}
 .pn{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
 .body p{font-family:var(--serif);font-size:1.2rem;max-width:36rem}
 .focus .top,.focus .foot,.focus .nofocus{display:none}

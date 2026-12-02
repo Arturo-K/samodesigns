@@ -42,13 +42,12 @@ const reader=id=>{const p=P.find(x=>x.id===id); if(!p)return `<section><h1>Poem 
  const sib=P.filter(x=>x.collectionId===p.collectionId),i=sib.indexOf(p),pr=sib[i-1],nx=sib[i+1];
  return `<section><p class="meta nofocus"><a href="#/collections/${esc(p.collectionId)}">${esc(col(p.collectionId).title)}</a>, ${fmt(p.date)}</p><h1 style="font-size:clamp(2rem,6vw,4rem)">${esc(p.title)}</h1>${p.contentNote?`<p class="meta nofocus">Note: ${esc(p.contentNote)}</p>`:''}
  <div class="tools" role="toolbar" aria-label="Reading tools"><button id="fm" aria-pressed="false">Focus mode</button><button id="fd" aria-label="Smaller text">A-</button><button id="fu" aria-label="Larger text">A+</button><button id="cl">Copy link</button></div>
- <div class="poem">${p.stanzas.map((s,n)=>`<div class="st"><p>${esc(s.join('\n'))}</p><button class="sh nofocus" data-n="${n}">Share stanza</button></div>`).join('')}</div>
+ <div class="poem">${p.stanzas.map((s,n)=>`<div class="st"><p>${esc(s.join('\n'))}</p></div>`).join('')}</div>
  <nav class="pn nofocus" aria-label="Poem navigation"><span>${pr?`<a href="#/poem/${esc(pr.id)}">Previous: ${esc(pr.title)}</a>`:''}</span><span>${nx?`<a href="#/poem/${esc(nx.id)}">Next: ${esc(nx.title)}</a>`:''}</span></nav></section>`};
 const after={poem:id=>{const p=P.find(x=>x.id===id);if(!p)return;
  const sz=d=>{let v=Math.min(2,Math.max(.9,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))+d));document.documentElement.style.setProperty('--fs',v+'rem');store.set('fs',v)};
  $('#fd').onclick=()=>sz(-.1);$('#fu').onclick=()=>sz(.1);$('#cl').onclick=()=>copy(link(id));
  $('#fm').onclick=e=>{const f=document.body.classList.toggle('focus');e.target.setAttribute('aria-pressed',f);say(f?'Focus mode on. Press Escape to exit.':'Focus mode off')};
- document.querySelectorAll('.sh').forEach(b=>b.onclick=()=>copy(p.stanzas[b.dataset.n].join('\n').replace(/^\s+/gm,'')+'\n\n'+p.title+' · '+link(id)));
  },index:()=>{$('#fc').onchange=e=>{fc=e.target.value;$('#plist').innerHTML=listHTML()};$('#ft').onchange=e=>{ft=e.target.value;$('#plist').innerHTML=listHTML()}}};
 after.collections=a=>{if(a)after.index()};
 const disp=id=>{const x=N.find(n=>n.id===id);
